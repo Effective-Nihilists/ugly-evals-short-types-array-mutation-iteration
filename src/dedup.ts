@@ -10,10 +10,13 @@
  *   // a is now [1, 2, 3, 4]
  */
 export function removeConsecutiveDupes<T>(arr: T[]): number {
-  for (let i = 0; i < arr.length - 1; i++) {
-    if (arr[i] === arr[i + 1]) {
-      arr.splice(i, 1);
+  if (arr.length === 0) return 0;
+  let write = 1;
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] !== arr[write - 1]) {
+      arr[write++] = arr[i];
     }
   }
-  return arr.length;
+  arr.length = write;
+  return write;
 }
